@@ -14,7 +14,7 @@ Local overrides of configurations/secret must be done through [Secret Manager](h
 These projects have User Secrets:
 * EndToEnd.Tests: `ConnectionStrings:DefaultConnection` (see "LocalDB" section below)
 * Api.Standalone
-* Api.WithReact, Api.WithReact.Tests: `ActiveDirectoryConfig:AppClientSecret` (see "Azure Active Directory" section below)
+* Api.WithReact, Api.WithReact.Tests: `ActiveDirectoryConfig:AppClientSecret` (see "Azure Active Directory" section in the Wiki)
 
 # Database connection
 The project comes with connection strings for a docker container specified in `docker-compose.yml`.
