@@ -1,3 +1,5 @@
+This section contain information about how to setup Azure Active Directory (Azure AD) if it is used as Single Sign-On solution.
+
 In the Azure Portal, [create an "Enterprise Application"](https://docs.microsoft.com/en-us/azure/active-directory/manage-apps/add-application-portal) in Active Directory.
 
 In the following two sections, we will walk through the configuration steps, and collect
@@ -5,7 +7,7 @@ the IDs required for the `ActiveDirectoryConfig` properties, which are configure
 `appsettings.json` file - this is done from two different areas in the Active Directory
 management tool in Azure Portal.
 
-# From the "App Registrations" area, select your application.
+From the "App Registrations" area, select your application.
 
 Under "App Roles", create a new "App Role" with allowed member types "Users / Groups",
 and a "Value" of `Administrators`.
@@ -13,13 +15,10 @@ and a "Value" of `Administrators`.
 Take down the ID of this Role - this is your `AdminRoleID` for your `ActiveDirectoryConfig`.
 
 Note that:
-
   - Currently there is no UI to copy the Administrator Role ID - if the ID isn't fully
     visible, use DevTools to inspect the ID value and copy it from the `title` attribute
     on that element.
-
   - Users with this Role will have the right to assign Roles to other Users via `/admin`.
-
   - Roles cannot be assigned from the Azure Portal without a Premium subscription.
     (Creating the first Administrator User will be covered below.)
 
@@ -45,7 +44,7 @@ the "Secret ID") - this is your `AppClientSecret` for your `ActiveDirectoryConfi
 
 TODO the secret should be stored in Secret Manager, rather than appsettings.json ??
 
-# From the "Enterprise Applications" area, select your application.
+From the "Enterprise Applications" area, select your application.
 
 From the "Overview" tab, take down the "Object ID" - this is your `AppID` for your
 `ActiveDirectoryConfig`.
